@@ -1,126 +1,112 @@
 Global Layoffs — Exploratory Data Analysis (MySQL)
 
-📊 Project Overview
+Overview
 
-This project explores global company layoffs using MySQL. It builds on the data-cleaning stage and investigates patterns across companies, industries, countries, funding stages, and time.
+This project uses MySQL to explore global company-layoff data. It builds on the data-cleaning stage and examines patterns across companies, industries, countries, funding stages, and time.
 
-The goal is to turn real-world data into meaningful findings through SQL queries and exploratory data analysis.
+The goal is to practise analytical SQL and communicate useful findings from a real-world dataset. This is part of my portfolio as an aspiring Data Analyst.
 
-This project is part of my journey toward becoming a Data Analyst.
+Project Objectives
 
-🎯 Project Objectives
-
-- Identify companies and industries with the highest recorded layoffs.
-- Compare layoffs across countries and funding stages.
+- Identify companies, industries, and countries with the highest recorded layoffs.
 - Examine yearly and monthly layoff trends.
-- Identify companies that recorded 100% workforce layoffs.
-- Explore company funding records in relation to layoffs.
+- Identify companies that recorded a 100% workforce layoff.
+- Compare layoffs across funding stages.
+- Investigate inconsistencies in company funding records.
 - Practise analytical SQL using CTEs, subqueries, and window functions.
 
-🛠️ Tools Used
+Tools Used
 
-- MySQL – Data cleaning and exploratory analysis.
-- MySQL Workbench – Writing and executing SQL queries.
-- GitHub – Version control and project documentation.
+- MySQL — Data querying and analysis.
+- MySQL Workbench — SQL development and execution.
+- GitHub — Version control and documentation.
 
-📁 Repository Structure
+Repository Structure
 
 Layoffs_Eda_project/
-│
 ├── README.md
-├── Layoffs_Exploratory_Analysis_Cleaned.sql
+├── layoffs.csv
 ├── data_cleaning.sql
-├── analysis_findings.md
-└── layoffs.csv
+├── Layoffs_Exploratory_Analysis_Cleaned.sql
+└── analysis_findings.md
 
 File| Description
-"layoffs.csv"| Source dataset used for the project.
-"data_cleaning.sql"| SQL script for preparing and validating the dataset.
-"Layoffs_Exploratory_Analysis_Cleaned.sql"| Main SQL file containing the exploratory analysis.
-"analysis_findings.md"| Summary of findings, observations, and limitations.
+"layoffs.csv"| Source dataset.
+"data_cleaning.sql"| SQL script for preparing and validating the data.
+"Layoffs_Exploratory_Analysis_Cleaned.sql"| Main exploratory analysis queries.
+"analysis_findings.md"| Summary of findings and limitations.
 "README.md"| Project documentation.
 
-🔍 Analysis Questions
-
-The analysis investigates questions such as:
+Analysis Questions
 
 1. How many records and total layoffs are in the cleaned dataset?
 2. What period does the dataset cover?
-3. Which companies recorded the highest number of layoffs?
-4. Which industries were most affected?
-5. Which countries experienced the highest recorded layoffs?
-6. Which companies recorded complete workforce layoffs?
-7. How did layoffs change across different years?
-8. What were the monthly layoff trends?
-9. Which companies had multiple recorded funding values?
+3. Which companies recorded the highest cumulative layoffs?
+4. Which industries recorded the highest layoffs?
+5. Which countries had the highest recorded layoffs?
+6. Which companies recorded a 100% workforce layoff?
+7. How did layoffs vary by year?
+8. What do the monthly layoff trends show?
+9. Which companies have multiple recorded funding values?
 10. Which industries had the highest layoffs in each year?
 
-💻 SQL Techniques Used
+SQL Concepts Demonstrated
 
-This project demonstrates practical SQL concepts, including:
-
-- "SELECT", "WHERE", "ORDER BY", and "LIMIT"
-- Aggregate functions: "SUM()", "AVG()", "COUNT()", "MIN()", and "MAX()"
-- "GROUP BY" and "HAVING"
-- "CASE" statements
-- "COALESCE()", "NULLIF()", and "TRIM()"
-- Date functions: "YEAR()" and "DATE_FORMAT()"
+- Filtering and sorting: "WHERE", "ORDER BY", "LIMIT"
+- Aggregate functions: "COUNT()", "SUM()", "AVG()", "MIN()", "MAX()"
+- Grouping: "GROUP BY", "HAVING"
+- Conditional logic: "CASE"
+- Data handling: "COALESCE()", "NULLIF()", "TRIM()"
+- Date functions: "YEAR()", "DATE_FORMAT()"
 - Common Table Expressions (CTEs)
-- Window functions: "DENSE_RANK()" and "LAG()"
 - Subqueries
-- Data ranking and partitioning
+- Window functions: "DENSE_RANK()" and "LAG()"
+- Ranking and partitioning
 
-📈 Key Findings
+Key Areas of Analysis
 
-The analysis produced insights into:
+The project examines:
 
-- Yearly changes in global layoffs.
-- Industries with the highest recorded layoffs.
-- Companies with the largest cumulative layoffs.
-- Countries most affected by layoffs.
-- Differences in layoffs across funding stages.
-- Monthly changes in recorded layoffs.
-- Data-quality issues involving company funding records.
+- Layoff totals by year, month, industry, country, and funding stage.
+- Companies with the highest cumulative recorded layoffs.
+- Companies with records showing a 100% layoff percentage.
+- Industries ranked by layoffs within each year.
+- Month-to-month changes in recorded layoffs.
+- Inconsistencies in company funding records.
 
-Detailed results and observations are documented in "analysis_findings.md" (analysis_findings.md).
+For detailed results, see "analysis_findings.md" (analysis_findings.md).
 
-⚙️ How to Run the Project
+How to Run the Project
 
 1. Clone or download this repository.
-2. Open MySQL Workbench.
-3. Create the database and import "layoffs.csv" into the appropriate table.
-4. Run "data_cleaning.sql" to prepare and validate the dataset.
-5. Run "Layoffs_Exploratory_Analysis_Cleaned.sql" to perform the exploratory analysis.
-6. Review the query results and compare them with "analysis_findings.md".
+2. Open MySQL Workbench and connect to your MySQL server.
+3. Create or select a database for the project.
+4. Import "layoffs.csv" into a table.
+5. Check the database and table references in the SQL scripts.
+6. Run "data_cleaning.sql" to prepare and validate the data.
+7. Run "Layoffs_Exploratory_Analysis_Cleaned.sql" to perform the analysis.
+8. Compare your results with "analysis_findings.md".
 
-Note: Check the database and table names in the SQL scripts before execution. Run the scripts in the intended order.
+Note: Run the scripts in the intended order and ensure that your table and column names match the imported dataset.
 
-⚠️ Data Limitations
-
-The results should be interpreted with care:
+Data Limitations
 
 - The dataset may not contain every layoff event.
-- 2023 is a partial year, ending on 6 March 2023.
-- Average layoff percentages are record-level averages, not weighted estimates across all employees.
-- Some companies have multiple recorded funding values. The highest recorded value is used as an exploratory comparison, not verified lifetime funding.
-- Monthly "LAG()" comparisons use the previous month available in the query results, so months without qualifying records may be skipped.
-- The analysis is descriptive and does not establish the causes of layoffs.
+- The 2023 data is partial and ends on 6 March 2023.
+- Average layoff percentages are averages of recorded rows, not weighted estimates across all employees.
+- Some companies have multiple recorded funding values. The highest recorded value is used for exploratory comparison, not as verified lifetime funding.
+- Monthly "LAG()" comparisons use the previous month available in the query results. Months without qualifying records may be skipped.
+- This is descriptive analysis and does not establish the causes of layoffs.
 
-🔗 Related Project
+Related Project
 
-Data Cleaning Project:
-
-"Layoffs Data Cleaning – MySQL" (https://github.com/joshuamakwale/layoffs-data-cleaning-mysql)
+"Layoffs Data Cleaning — MySQL" (https://github.com/joshuamakwale/layoffs-data-cleaning-mysql)
 
 This repository covers the exploratory analysis stage, while the related repository documents the data-cleaning process.
 
-👨‍💻 Author
+Author
 
 Joshua Makwale
 Aspiring Data Analyst | Computer Science Student
 
 "GitHub Profile" (https://github.com/joshuamakwale)
-
----
-
-This project is part of my ongoing journey to develop practical data analytics skills using SQL.
